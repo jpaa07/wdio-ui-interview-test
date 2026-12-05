@@ -1,5 +1,5 @@
-import { $, $$, browser } from '@wdio/globals';
-import type { ChainablePromiseElement } from 'webdriverio';
+import { $$, browser } from '@wdio/globals';
+import type { ChainablePromiseArray } from 'webdriverio';
 
 import BasePage from './base.page.js';
 
@@ -7,9 +7,12 @@ import BasePage from './base.page.js';
  * Brand home page (www.hollandamerica.com / www.seabourn.com).
  */
 export default class HomePage extends BasePage {
-  /** Main heading of the page (visually hidden on Seabourn, visible on HAL). */
-  public get heading(): ChainablePromiseElement {
-    return $('h1');
+  /**
+   * Page headings. HAL renders one <h1>; Seabourn renders a visually hidden "Find Your Cruise
+   * Vacation" <h1> plus a second one lower on the page, so this is a list, not a single element.
+   */
+  public get headings(): ChainablePromiseArray {
+    return $$('h1');
   }
 
   /**

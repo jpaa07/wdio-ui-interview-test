@@ -28,7 +28,7 @@ describe(`[${brand.name}] Home page to Find a Cruise`, () => {
     await expect(home.logo).toBeDisplayed();
     await expect(home.logo).toHaveAttribute('href', expect.stringContaining(brand.domain));
     await expect(home.mainNavItems).toBeElementsArrayOfSize({ gte: 4 });
-    await expect(home.heading).toBeExisting();
+    await expect(home.headings).toBeElementsArrayOfSize({ gte: 1 });
   });
 
   it(`TC-03 [${brand.name}] should display the cruise search button on the home page`, async () => {
