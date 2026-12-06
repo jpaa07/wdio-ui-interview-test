@@ -1,7 +1,7 @@
 # Test cases: Home page to Find a Cruise
 
 **Spec:** [`src/specs/homeToFindACruise.spec.ts`](../src/specs/homeToFindACruise.spec.ts)
-**Brands:** Holland America Line (`BRAND=hal`, www.hollandamerica.com) and Seabourn (`BRAND=sbn`, www.seabourn.com)
+**Brands:** Holland America Line (`BRAND=holland`, www.hollandamerica.com) and Seabourn (`BRAND=seabourn`, www.seabourn.com)
 **Page objects:** [`HomePage`](../src/pageobjects/home.page.ts), [`FindACruisePage`](../src/pageobjects/findACruise.page.ts), shared [`BasePage`](../src/pageobjects/base.page.ts)
 
 Each case runs once per brand. Every `it` title starts with the case ID and the brand name
