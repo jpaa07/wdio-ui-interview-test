@@ -8,12 +8,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "run-s --continue-on-error test:hal test:sbn",
-    "test:hal": "cross-env BRAND=hal wdio run ./wdio.conf.ts",
-    "test:sbn": "cross-env BRAND=sbn wdio run ./wdio.conf.ts",
-    "test:headless": "cross-env HEADLESS=true run-s --continue-on-error test:hal test:sbn",
-    "report:hal": "allure generate reports/hal/allure-results --clean -o reports/hal/allure-report && allure open reports/hal/allure-report",
-    "report:sbn": "allure generate reports/sbn/allure-results --clean -o reports/sbn/allure-report && allure open reports/sbn/allure-report",
+    "test": "run-s --continue-on-error test:holland test:seabourn",
+    "test:holland": "cross-env BRAND=holland wdio run ./wdio.conf.ts",
+    "test:seabourn": "cross-env BRAND=seabourn wdio run ./wdio.conf.ts",
+    "report:holland": "allure generate reports/holland/allure-results --clean -o reports/holland/allure-report && allure open reports/holland/allure-report",
+    "report:seabourn": "allure generate reports/seabourn/allure-results --clean -o reports/seabourn/allure-report && allure open reports/seabourn/allure-report",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

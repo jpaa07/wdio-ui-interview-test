@@ -1,5 +1,5 @@
 import type { Brand } from '../config/brands.js';
-import FindACruisePage from './findACruise.page.js';
+import FindACruisePage from './find-a-cruise.page.js';
 import HomePage from './home.page.js';
 
 export interface Pages {

@@ -6,8 +6,8 @@ It lands on a brand home page, validates it, clicks the cruise **Search** button
 
 | Brand                | Key   | Home page                                                   |
 | -------------------- | ----- | ----------------------------------------------------------- |
-| Holland America Line | `hal` | [www.hollandamerica.com](https://www.hollandamerica.com/en) |
-| Seabourn             | `sbn` | [www.seabourn.com](https://www.seabourn.com/en)             |
+| Holland America Line | `holland` | [www.hollandamerica.com](https://www.hollandamerica.com/en) |
+| Seabourn             | `seabourn` | [www.seabourn.com](https://www.seabourn.com/en)             |
 
 The test cases, steps and expected results are documented in **[docs/TEST_CASES.md](docs/TEST_CASES.md)**.
 

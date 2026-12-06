@@ -1,26 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
-
 import { browser } from '@wdio/globals';
-
 import { getBrand } from './src/config/brands.js';
 
 /**
  * WebdriverIO configuration.
  *
- * BRAND (hal | sbn) selects the site under test; every report goes to reports/<brand>/ so the
- * results of each brand are kept apart. HEADLESS=true runs Chrome without a window (CI).
+ * BRAND (holland | seabourn) selects the site under test; every report goes to reports/<brand>/
  */
 const brand = getBrand();
 const reportDir = path.join('reports', brand.key);
-const headless = process.env.HEADLESS === 'true' || process.env.CI === 'true';
 
 export const config: WebdriverIO.Config = {
   runner: 'local',
   tsConfigPath: './tsconfig.json',
-
   specs: ['./src/specs/**/*.spec.ts'],
   maxInstances: 1,
+  strictSelectors: false,
 
   capabilities: [
     {
@@ -30,7 +26,6 @@ export const config: WebdriverIO.Config = {
           '--window-size=1440,900',
           '--lang=en-US',
           '--disable-notifications',
-          ...(headless ? ['--headless=new', '--disable-gpu'] : []),
         ],
         prefs: { 'intl.accept_languages': 'en-US,en' },
       },
@@ -40,14 +35,14 @@ export const config: WebdriverIO.Config = {
   logLevel: 'warn',
   outputDir: path.join(reportDir, 'logs'),
   bail: 0,
-  waitforTimeout: 15_000,
-  connectionRetryTimeout: 120_000,
+  waitforTimeout: 15000,
+  connectionRetryTimeout: 120000,
   connectionRetryCount: 3,
 
   framework: 'mocha',
   mochaOpts: {
     ui: 'bdd',
-    timeout: 120_000,
+    timeout: 120000,
   },
   // Public marketing sites can be slow or flaky; retry a failing spec file once.
   specFileRetries: 1,
