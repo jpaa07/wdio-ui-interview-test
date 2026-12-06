@@ -25,12 +25,3 @@ maps straight back to this table.
 | TC-05 | Find a Cruise lists available cruises (bonus)           | 1. On Find a Cruise, wait for results.                       | Results heading ("Explore N cruises/voyages") is visible with N > 0. At least one cruise result card is rendered. Breadcrumb exists.       | `FindACruisePage.resultsHeading`, `getAdvertisedResultCount()`, `resultCards` |
 | TC-06 | Header logo returns to the home page (bonus)            | 1. On Find a Cruise, click the header logo.                  | Browser returns to the brand home page and the logo is visible.                                                                            | `BasePage.clickLogo()`, `HomePage.isOnHomePage()`                             |
 
-## Notes and assumptions
-
-- **Locale independent.** The sites may redirect by location or cookie (for example
-  `hollandamerica.com/en` to `/es`). Assertions use URLs, `data-automation-id` / `data-id`
-  attributes and untranslated `aria-label`s instead of visible text, so the suite passes in any language.
-- **Search without filters.** The search is run with no destination/date filters, which returns all
-  available cruises. This keeps the test independent of changing inventory.
-- **Brand-unique results.** Each brand is a separate WebdriverIO run with its own report folder:
-  `reports/hal/` and `reports/sbn/` (JUnit XML, Allure results, logs and one screenshot per test).
